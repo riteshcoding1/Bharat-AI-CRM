@@ -1,0 +1,246 @@
+{
+  "customers": [
+    {
+      "id": "cust-sarah",
+      "name": "Sarah Chen",
+      "company": "Meridian Labs",
+      "email": "sarah@meridianlabs.io",
+      "phone": "+1 (415) 555-0142",
+      "preferredChannel": "email",
+      "status": "needs_followup",
+      "openInvoice": "#1042",
+      "openBalance": 4200,
+      "lastContactedAt": "2026-11-24T13:59:17.355Z",
+      "notes": "Head of Operations. Prefers concise morning email reminders with invoice numbers.",
+      "createdAt": "2026-08-25T13:59:17.355Z"
+    },
+    {
+      "id": "cust-marcus",
+      "name": "Marcus Vance",
+      "company": "Kestrel Freight",
+      "email": "mvance@kestrelfreight.com",
+      "phone": "+1 (312) 555-0194",
+      "preferredChannel": "email",
+      "status": "needs_followup",
+      "openInvoice": "#1038",
+      "openBalance": 6850,
+      "lastContactedAt": "2026-11-22T13:59:17.355Z",
+      "notes": "Annual contract renews next month. Reviewing seat expansion for 12 dispatchers.",
+      "createdAt": "2026-07-30T13:59:17.355Z"
+    },
+    {
+      "id": "cust-priya",
+      "name": "Priya Patel",
+      "company": "Northstar Health",
+      "email": "priya@northstarhealth.org",
+      "phone": "+1 (212) 555-0188",
+      "preferredChannel": "sms",
+      "status": "active",
+      "openBalance": 0,
+      "lastContactedAt": "2026-11-26T19:59:17.355Z",
+      "notes": "Responds fastest to brief afternoon SMS check-ins.",
+      "createdAt": "2026-09-26T13:59:17.355Z"
+    },
+    {
+      "id": "cust-david",
+      "name": "David Kim",
+      "company": "Alder Architecture",
+      "email": "dkim@alderarch.co",
+      "phone": "+1 (206) 555-0126",
+      "preferredChannel": "email",
+      "status": "active",
+      "openInvoice": "#1049",
+      "openBalance": 1950,
+      "lastContactedAt": "2026-11-25T13:59:17.355Z",
+      "notes": "Completing Q4 team onboarding. Weekly Monday review cadence.",
+      "createdAt": "2026-10-13T13:59:17.355Z"
+    },
+    {
+      "id": "cust-elena",
+      "name": "Elena Rostova",
+      "company": "Vellum Studio",
+      "email": "elena@vellumstudio.design",
+      "phone": "+1 (646) 555-0173",
+      "preferredChannel": "email",
+      "status": "active",
+      "openBalance": 0,
+      "lastContactedAt": "2026-11-21T13:59:17.355Z",
+      "notes": "All invoices current. Interested in quarterly usage summaries.",
+      "createdAt": "2026-06-30T13:59:17.355Z"
+    },
+    {
+      "id": "cust-thomas",
+      "name": "Thomas Lindqvist",
+      "company": "Boreal Energy",
+      "email": "thomas@borealenergy.se",
+      "phone": "+46 8 555 0140",
+      "preferredChannel": "email",
+      "status": "inactive",
+      "openBalance": 0,
+      "lastContactedAt": "2026-10-20T13:59:17.355Z",
+      "notes": "Paused until Q1 infrastructure rollout.",
+      "createdAt": "2026-05-01T13:59:17.355Z"
+    }
+  ],
+  "reminders": [
+    {
+      "id": "rem-1",
+      "customerId": "cust-marcus",
+      "customerName": "Marcus Vance",
+      "recipientContact": "mvance@kestrelfreight.com",
+      "channel": "email",
+      "subject": "Upcoming renewal for Kestrel Freight",
+      "message": "Hi Marcus,\n\nChecking in ahead of your upcoming annual renewal to make sure everything is on track. Let me know if you want to review the 12-seat adjustment this week.\n\nBest,\nRitesh",
+      "scheduledFor": "2026-11-28T09:00:00.000Z",
+      "scheduledLabel": "Tomorrow, 9:00 AM",
+      "status": "scheduled",
+      "sourceCommand": "Send a renewal follow-up to Marcus Vance tomorrow at 9 AM",
+      "createdAt": "2026-11-27T09:59:17.355Z",
+      "updatedAt": "2026-11-27T09:59:17.355Z"
+    },
+    {
+      "id": "rem-2",
+      "customerId": "cust-david",
+      "customerName": "David Kim",
+      "recipientContact": "dkim@alderarch.co",
+      "channel": "email",
+      "subject": "Onboarding review — Alder Architecture",
+      "message": "Hi David,\n\nLooking forward to our Q4 onboarding review. Reply if there are specific team workflows you would like us to walk through first.\n\nBest,\nRitesh",
+      "scheduledFor": "2026-11-29T10:30:00.000Z",
+      "scheduledLabel": "Sun, 10:30 AM",
+      "status": "scheduled",
+      "sourceCommand": "Remind David Kim about the onboarding review in two days at 10:30 AM",
+      "createdAt": "2026-11-27T05:59:17.355Z",
+      "updatedAt": "2026-11-27T05:59:17.355Z"
+    },
+    {
+      "id": "rem-3",
+      "customerId": "cust-priya",
+      "customerName": "Priya Patel",
+      "recipientContact": "+1 (212) 555-0188",
+      "channel": "sms",
+      "subject": "Quick check-in",
+      "message": "Hi Priya, checking in to see how the new scheduling flow is working for your clinic team. Let me know if anything needs adjustment. — Ritesh",
+      "scheduledFor": "2026-11-26T19:59:17.355Z",
+      "scheduledLabel": "Nov 26, 7:59 PM",
+      "status": "sent",
+      "sourceCommand": "Send a quick check-in SMS to Priya Patel",
+      "createdAt": "2026-11-26T15:59:17.355Z",
+      "updatedAt": "2026-11-26T19:59:17.355Z"
+    },
+    {
+      "id": "rem-4",
+      "customerId": "cust-elena",
+      "customerName": "Elena Rostova",
+      "recipientContact": "elena@vellumstudio.design",
+      "channel": "email",
+      "subject": "Quarterly usage summary — Vellum Studio",
+      "message": "Hi Elena,\n\nSharing a quick note that your Q3 usage summary is ready in your billing portal. Reach out anytime if you have questions.\n\nBest,\nRitesh",
+      "scheduledFor": "2026-11-25T13:59:17.355Z",
+      "scheduledLabel": "Nov 25, 1:59 PM",
+      "status": "sent",
+      "sourceCommand": "Email Elena Rostova that her Q3 usage summary is ready",
+      "createdAt": "2026-11-24T13:59:17.355Z",
+      "updatedAt": "2026-11-25T13:59:17.355Z"
+    },
+    {
+      "id": "rem-5",
+      "customerId": "cust-sarah",
+      "customerName": "Sarah Chen",
+      "recipientContact": "sarah@meridianlabs.io",
+      "channel": "email",
+      "subject": "Reminder: Invoice #1042 · Meridian Labs",
+      "message": "Hi Sarah,\n\nQuick reminder regarding invoice #1042 ($4,200). Please reply if you need a fresh payment link or updated PO reference.\n\nBest,\nRitesh",
+      "scheduledFor": "2026-11-30T15:00:00.000Z",
+      "scheduledLabel": "Mon, 3:00 PM",
+      "status": "draft",
+      "sourceCommand": "Draft an invoice #1042 reminder for Sarah Chen",
+      "createdAt": "2026-11-26T13:59:17.355Z",
+      "updatedAt": "2026-11-26T13:59:17.355Z"
+    },
+    {
+      "id": "rem-6",
+      "customerId": "cust-thomas",
+      "customerName": "Thomas Lindqvist",
+      "recipientContact": "thomas@borealenergy.se",
+      "channel": "email",
+      "subject": "Q4 rollout check-in",
+      "message": "Hi Thomas,\n\nFollowing up on the Q4 rollout timeline before we pause reminders until January.\n\nBest,\nRitesh",
+      "scheduledFor": "2026-11-22T13:59:17.355Z",
+      "scheduledLabel": "Nov 22, 1:59 PM",
+      "status": "cancelled",
+      "createdAt": "2026-11-20T13:59:17.355Z",
+      "updatedAt": "2026-11-22T13:59:17.355Z"
+    }
+  ],
+  "activity": [
+    {
+      "id": "act-mwz1vhzt-62ik5",
+      "category": "voice",
+      "title": "Voice command processed",
+      "detail": "\"Remind Sarah Chen about invoice #1042 tomorrow at 9 AM\" → prepared EMAIL for Sarah Chen",
+      "actor": "Voice Agent",
+      "timestamp": "2026-11-27T14:01:50.297Z"
+    },
+    {
+      "id": "act-1",
+      "category": "reminder",
+      "title": "Scheduled reminder for Marcus Vance",
+      "detail": "Email · Upcoming renewal for Kestrel Freight · Tomorrow, 9:00 AM",
+      "actor": "Ritesh",
+      "timestamp": "2026-11-27T09:59:17.355Z"
+    },
+    {
+      "id": "act-2",
+      "category": "voice",
+      "title": "Voice command processed",
+      "detail": "\"Send a renewal follow-up to Marcus Vance tomorrow at 9 AM\"",
+      "actor": "Voice Agent",
+      "timestamp": "2026-11-27T09:59:17.355Z"
+    },
+    {
+      "id": "act-3",
+      "category": "reminder",
+      "title": "Scheduled reminder for David Kim",
+      "detail": "Email · Onboarding review — Alder Architecture",
+      "actor": "Ritesh",
+      "timestamp": "2026-11-27T05:59:17.355Z"
+    },
+    {
+      "id": "act-4",
+      "category": "reminder",
+      "title": "Delivered SMS to Priya Patel",
+      "detail": "+1 (212) 555-0188 · Quick check-in delivered successfully",
+      "actor": "Bharat AI CRM",
+      "timestamp": "2026-11-26T19:59:17.355Z"
+    },
+    {
+      "id": "act-5",
+      "category": "customer",
+      "title": "Updated invoice reference for Sarah Chen",
+      "detail": "Attached open invoice #1042 ($4,200) to Meridian Labs",
+      "actor": "Ritesh",
+      "timestamp": "2026-11-26T13:59:17.355Z"
+    },
+    {
+      "id": "act-6",
+      "category": "reminder",
+      "title": "Delivered email to Elena Rostova",
+      "detail": "elena@vellumstudio.design · Quarterly usage summary",
+      "actor": "Bharat AI CRM",
+      "timestamp": "2026-11-25T13:59:17.355Z"
+    }
+  ],
+  "settings": {
+    "workspaceName": "Acme Studio",
+    "senderName": "Ritesh",
+    "senderEmail": "ritesh@acmestudio.io",
+    "defaultChannel": "email",
+    "tone": "concise",
+    "defaultSendTime": "09:00",
+    "timezone": "America/Los_Angeles",
+    "requireApproval": true,
+    "skipWeekends": true,
+    "voiceLanguage": "en-US"
+  }
+}

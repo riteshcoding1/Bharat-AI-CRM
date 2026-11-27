@@ -1,0 +1,6 @@
+{
+  "name": "WhisperFlow",
+  "description": "Calm, voice-first workspace for drafting and scheduling customer reminders.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
