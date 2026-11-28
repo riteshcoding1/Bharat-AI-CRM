@@ -696,7 +696,19 @@ async function startServer() {
     });
   }
 
-  const port = Number(process.env.PORT) || 3000;
+  const portArgIdx = process.argv.indexOf('--port');
+  const cliPort =
+    portArgIdx !== -1 && process.argv[portArgIdx + 1]
+      ? Number(process.argv[portArgIdx + 1])
+      : NaN;
+  const appPort = Number(process.env.APP_PORT || process.env.DEFAULT_APP_PORT);
+  const port =
+    !Number.isNaN(cliPort) && cliPort > 0
+      ? cliPort
+      : !Number.isNaN(appPort) && appPort > 0
+        ? appPort
+        : 3000;
+
   app.listen(port, '0.0.0.0', () => {
     console.log(`Bharat AI CRM server running at http://localhost:${port}`);
   });

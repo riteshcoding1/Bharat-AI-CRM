@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
   ArrowUp,
@@ -17,6 +17,7 @@ import type {
   WorkspaceSettings,
 } from '../types';
 import { formatScheduleLabel, validateReminderInput } from '../lib/voiceAgent';
+import { getDynamicGreeting } from '../lib/greetings';
 
 interface SpeechRecognitionAlternativeLike {
   transcript: string;
@@ -45,6 +46,8 @@ interface SpeechRecognitionInstance {
 
 interface HomeViewProps {
   settings: WorkspaceSettings;
+  followupCount: number;
+  scheduledCount: number;
   prefilledCommand: string;
   onClearPrefilledCommand: () => void;
   onPrepareDraft: (command: string) => Promise<PreparedReminderDraft>;
@@ -74,14 +77,29 @@ function formatRecordingTimer(seconds: number): string {
   return `${m}:${String(s).padStart(2, '0')}`;
 }
 
+function nextInitialGreetingIndex(): number {
+  try {
+    const key = 'bharat_ai_crm_greeting_idx';
+    const prev = Number.parseInt(window.sessionStorage.getItem(key) ?? '-1', 10);
+    const next = Number.isNaN(prev) ? 0 : prev + 1;
+    window.sessionStorage.setItem(key, String(next));
+    return next;
+  } catch {
+    return 0;
+  }
+}
+
 export function HomeView({
   settings,
+  followupCount,
+  scheduledCount,
   prefilledCommand,
   onClearPrefilledCommand,
   onPrepareDraft,
   onApproveReminder,
   onGoToReminders,
 }: HomeViewProps) {
+  const [greetingIndex, setGreetingIndex] = useState<number>(() => nextInitialGreetingIndex());
   const [commandInput, setCommandInput] = useState('');
   const [isListening, setIsListening] = useState(false);
   const [recordingSeconds, setRecordingSeconds] = useState(0);
@@ -390,6 +408,26 @@ export function HomeView({
 
   const hasActiveRun = Boolean(activeCommand);
 
+  // Gently cycle greeting while idle on Home (paused while listening or typing)
+  useEffect(() => {
+    if (hasActiveRun || isListening || commandInput.trim().length > 0) return;
+    const interval = window.setInterval(() => {
+      setGreetingIndex((prev) => prev + 1);
+    }, 9000);
+    return () => window.clearInterval(interval);
+  }, [hasActiveRun, isListening, commandInput]);
+
+  const greeting = useMemo(
+    () =>
+      getDynamicGreeting({
+        senderName: settings.senderName,
+        followupCount,
+        scheduledCount,
+        variantIndex: greetingIndex,
+      }),
+    [settings.senderName, followupCount, scheduledCount, greetingIndex]
+  );
+
   return (
     <div className="min-h-[calc(100vh-52px)] lg:min-h-screen flex flex-col">
       <div
@@ -403,15 +441,25 @@ export function HomeView({
             aria-labelledby="voice-heading"
             className="flex flex-col items-center text-center"
           >
-            <h1
-              id="voice-heading"
-              className="font-display text-[26px] sm:text-[32px] font-semibold tracking-[-0.025em] text-[#111113] text-balance leading-[1.2]"
-            >
-              Good to see you, {settings.senderName}
-            </h1>
-            <p className="mt-2.5 text-[15px] text-[#52525B] max-w-md text-balance leading-relaxed">
-              Speak or type a command to draft and schedule a customer reminder.
+            <p className="text-[12.5px] font-medium text-[#71717A] tabular-nums">
+              {greeting.contextLine}
             </p>
+
+            <div className="mt-2.5 min-h-[78px] sm:min-h-[82px] flex flex-col items-center justify-start">
+              <div key={greeting.id} className="animate-greeting-enter flex flex-col items-center">
+                <h1
+                  id="voice-heading"
+                  className="font-display text-[28px] sm:text-[34px] font-semibold tracking-[-0.03em] text-[#111113] text-balance leading-[1.18]"
+                >
+                  {greeting.prefix}
+                  <span className="text-[#4F46E5]">{greeting.highlightName}</span>
+                  {greeting.suffix}
+                </h1>
+                <p className="mt-2 text-[15px] text-[#52525B] max-w-md text-balance leading-relaxed">
+                  {greeting.subtitle}
+                </p>
+              </div>
+            </div>
 
             {/* Prominent, calm, tactile microphone button */}
             <div className="mt-8 flex flex-col items-center">

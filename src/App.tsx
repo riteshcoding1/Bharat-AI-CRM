@@ -67,6 +67,11 @@ export default function App() {
     [reminders]
   );
 
+  const followupCount = useMemo(
+    () => customers.filter((c) => c.status === 'needs_followup').length,
+    [customers]
+  );
+
   const handlePrepareDraft = useCallback(async (command: string): Promise<PreparedReminderDraft> => {
     const res = await api.prepareAgentDraft(command);
     setActivity((prev) => [res.activity, ...prev]);
@@ -200,6 +205,8 @@ export default function App() {
             {activePage === 'home' && (
               <HomeView
                 settings={settings}
+                followupCount={followupCount}
+                scheduledCount={scheduledCount}
                 prefilledCommand={prefilledCommand}
                 onClearPrefilledCommand={handleClearPrefilled}
                 onPrepareDraft={handlePrepareDraft}
