@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS kirana_email_quota (day DATE PRIMARY KEY, attempts INTEGER NOT NULL DEFAULT 0 CHECK (attempts >= 0 AND attempts <= 5), last_attempt_at TIMESTAMPTZ NOT NULL DEFAULT NOW());

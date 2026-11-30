@@ -1,0 +1,28 @@
+[ai]
+required = true
+pin = "google"
+description = "Bharat AI CRM uses Gemini tool-calling to understand Hindi, Hinglish and English Kirana commands, look up customers and catalogue items, and prepare confirmed credit-sale actions."
+
+# Primary Sarvam connection; Gemini remains available via provider setting.
+[[api]]
+name = "sarvam"
+auth = "api_key"
+base_url = "https://api.sarvam.ai"
+key_header = "api-subscription-key"
+key_prefix = ""
+description = "Sarvam AI: Saaras speech recognition and 105B Conversations"
+required = false
+
+[[config]]
+name = "kirana_ai_provider"
+type = "select"
+label = "Kirana AI provider"
+options = [{value = "sarvam", label = "Sarvam AI (Saaras + 105B Conversations)"}, {value = "gemini", label = "Google Gemini"}]
+default = "sarvam"
+
+[[config]]
+name = "demo_reminder_email"
+type = "email"
+label = "Demo reminder email"
+help = "Only this eligible, consented test inbox may receive agent payment reminders. Set the same address on the demo customer record. Leave blank to disable delivery."
+required = false

@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f9f7">
+  <title>WhisperFlow — Voice-first customer follow-up</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/theme.css">
+  <script defer src="/app.js"></script>
+<style>
+.chat-toolbar{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#64716a;margin:14px 0 8px}
+#newChatBtn{background:transparent;border:1px solid #d4dbd5;color:inherit;border-radius:6px;padding:6px 10px;font:inherit;cursor:pointer}
+.chat-history{max-height:360px;overflow:auto;display:flex;flex-direction:column;gap:14px;padding:6px 0 12px;scrollbar-width:thin}
+.chat-history[hidden]{display:none}
+.chat-turn{display:flex;flex-direction:column;gap:7px}
+.chat-user{align-self:flex-end;background:#e9efe9;border-radius:9px 9px 2px 9px;padding:9px 12px;max-width:88%;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;color:#253b30}
+.chat-assistant{align-self:flex-start;padding:6px 2px;max-width:95%;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+</style></head>
+<body>
+  <section class="business-picker" id="businessPicker" aria-labelledby="businessPickerTitle">
+    <div class="picker-top">
+      <a class="picker-brand" href="/" aria-label="Bharat AI CRM home">
+        <span class="picker-brand-mark" aria-hidden="true">B</span>
+        <span>Bharat AI CRM</span>
+      </a>
+      <span class="picker-step">YOUR BUSINESS WORKSPACE</span>
+    </div>
+    <div class="picker-content">
+      <div class="picker-intro">
+        <div class="picker-overline"><span class="picker-overline-line"></span> MADE FOR THE WAY INDIA DOES BUSINESS <span class="picker-overline-index">01 / 03</span></div>
+        <h1 id="businessPickerTitle">Every business<br>has its <em>own rhythm.</em></h1>
+        <p>Pick your trade. We’ll shape your workspace around the customers, conversations and everyday work that keep it moving.</p>
+        <div class="picker-intro-note"><span class="note-dot"></span> Start with your business type. You can change it later.</div>
+      </div>
+      <div class="business-grid" role="list" aria-label="Choose a business type">
+        <button class="business-option is-ready" type="button" data-business="kirana" role="listitem">
+          <span class="business-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M5 13h22l-2-7H7l-2 7Z"/><path d="M7 13v13h18V13M12 26v-8h8v8M5 13c0 2 1.4 3 3 3s3-1 3-3c0 2 1.4 3 3 3s3-1 3-3c0 2 1.4 3 3 3s3-1 3-3c0 2 1.4 3 3 3s3-1 3-3"/></svg></span>
+          <span class="business-copy"><strong>Kirana shop</strong><small>Khata, udhaari and customer payments</small></span>
+          <span class="business-state">LIVE DEMO <span aria-hidden="true">↗</span></span>
+        </button>
+        <button class="business-option is-soon" type="button" data-business="salon" role="listitem" aria-label="Salon, coming soon">
+          <span class="business-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M8 5 24 27M24 5 8 27M6 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM26 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM6 30a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM26 30a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/></svg></span>
+          <span class="business-copy"><strong>Salon &amp; beauty</strong><small>Services, appointments and customer bills</small></span>
+          <span class="business-state">Coming soon</span>
+        </button>
+        <button class="business-option is-soon" type="button" data-business="clothing" role="listitem" aria-label="Clothing store, coming soon">
+          <span class="business-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="m11 5 5-2 5 2 7 5-4 6-4-2v15H12V14l-4 2-4-6 7-5Z"/><path d="m11 5 5 7 5-7"/></svg></span>
+          <span class="business-copy"><strong>Clothing store</strong><small>Products, sizes, orders and payments</small></span>
+          <span class="business-state">Coming soon</span>
+        </button>
+        <button class="business-option is-soon" type="button" data-business="electronics" role="listitem" aria-label="Electronics shop, coming soon">
+          <span class="business-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><rect x="5" y="4" width="22" height="17" rx="2"/><path d="M12 27h8M16 21v6M11 9h10v7H11z"/></svg></span>
+          <span class="business-copy"><strong>Electronics shop</strong><small>Devices, accessories and service records</small></span>
+          <span class="business-state">Coming soon</span>
+        </button>
+        <button class="business-option is-soon" type="button" data-business="repair" role="listitem" aria-label="Repair shop, coming soon">
+          <span class="business-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M19 6a8 8 0 0 0-10 10L4 21l7 7 5-5a8 8 0 0 0 10-10l-5 5-5-5 5-5Z"/></svg></span>
+          <span class="business-copy"><strong>Repair shop</strong><small>Jobs, parts, service charges and follow-ups</small></span>
+          <span class="business-state">Coming soon</span>
+        </button>
+        <button class="business-option is-soon" type="button" data-business="gym" role="listitem" aria-label="Gym, coming soon">
+          <span class="business-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M4 13v6M8 10v12M24 10v12M28 13v6M8 16h16"/></svg></span>
+          <span class="business-copy"><strong>Gym</strong><small>Memberships, plans and renewals</small></span>
+          <span class="business-state">Coming soon</span>
+        </button>
+        <button class="business-option is-soon" type="button" data-business="medical" role="listitem" aria-label="Medical store, coming soon">
+          <span class="business-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M12 4h8v8h8v8h-8v8h-8v-8H4v-8h8z"/></svg></span>
+          <span class="business-copy"><strong>Medical store</strong><small>Medicines, stock and customer orders</small></span>
+          <span class="business-state">Coming soon</span>
+        </button>
+        <button class="business-option is-soon" type="button" data-business="restaurant" role="listitem" aria-label="Restaurant, coming soon">
+          <span class="business-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M7 4v9M11 4v9M7 9h4M9 13v15M21 4v24M21 4c5 3 5 9 0 12"/></svg></span>
+          <span class="business-copy"><strong>Restaurant</strong><small>Orders, tables and customer bills</small></span>
+          <span class="business-state">Coming soon</span>
+        </button>
+        <button class="business-option is-soon" type="button" data-business="hotel" role="listitem" aria-label="Hotel and lodging, coming soon">
+          <span class="business-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M4 27V7l12-4 12 4v20M4 12h24M9 27v-9h14v9M12 8h.01M20 8h.01"/></svg></span>
+          <span class="business-copy"><strong>Hotel / Lodging</strong><small>Bookings, guest records and payments</small></span>
+          <span class="business-state">Coming soon</span>
+        </button>
+        <button class="business-option is-soon" type="button" data-business="other" role="listitem" aria-label="Other small business, coming soon">
+          <span class="business-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><rect x="4" y="4" width="24" height="24" rx="4"/><path d="M16 10v12M10 16h12"/></svg></span>
+          <span class="business-copy"><strong>Other business</strong><small>More business types will be supported</small></span>
+          <span class="business-state">Coming soon</span>
+        </button>
+      </div>
+      <div class="picker-foot"><span>One voice-first assistant. Workflows tailored to your business.</span><span>More business types are in development.</span></div>
+    </div>
+  </section>
+
+  <div id="workspaceApp" class="workspace-app" hidden>
+  <div class="app-shell">
+    <aside class="sidebar" id="workspaceSidebar">
+      <a class="brand" href="#" id="changeBusinessBtn" aria-label="Change business type">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v18M7.5 7v10M16.5 6v12M3.5 10v4M20.5 9v6"/></svg>
+        </span>
+        <span class="brand-name">whisperflow</span>
+      </a>
+
+      <button type="button" id="mobileNavBtn" class="mobile-nav-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="workspaceNav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <div class="nav-label">KIRANA WORKSPACE</div>
+      <div id="workspaceNav" class="workspace-nav-wrap">
+      <nav class="primary-nav" aria-label="Main navigation">
+        <button class="nav-link active" type="button" data-view="home" aria-label="Home" title="Home" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M8 7v10M16 6v12M4 10v4M20 9v6"/></svg>
+          <span>Home</span>
+        </button>
+        <button class="nav-link" type="button" data-view="customers" aria-label="Customers" title="Customers">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20v-1.5a4.5 4.5 0 0 0-4.5-4.5h-5A4.5 4.5 0 0 0 2 18.5V20M9 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM16 3.2a4 4 0 0 1 0 7.6M17 14h.5a4.5 4.5 0 0 1 4.5 4.5V20"/></svg>
+          <span>Customers</span>
+        </button>
+        <button class="nav-link" type="button" data-view="reminders" aria-label="Reminders" title="Reminders">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg>
+          <span>Reminders</span><span class="nav-count" id="scheduledCount">0</span>
+        </button>
+        <button class="nav-link" type="button" data-view="activity" aria-label="Activity" title="Activity">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+          <span>Activity</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button class="nav-link" type="button" data-view="settings" aria-label="Settings" title="Settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.6-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.6a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.6 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.8Z"/></svg>
+          <span>Settings</span>
+        </button>
+        <div class="workspace-profile">
+          <span class="profile-avatar" id="profileInitial">R</span>
+          <span class="profile-copy"><strong id="profileName">Ritesh</strong><small id="profileWorkspace">Acme Studio</small></span>
+        </div>
+        <div class="workspace-note"><span class="status-dot"></span><span>Prototype · Demo mode</span></div>
+      </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-context">
+          <span class="context-kicker">PAYMENT FOLLOW-UP</span>
+          <span class="context-divider">/</span>
+          <span id="pageContext">Home</span>
+        </div>
+        <div class="topbar-status"><span class="status-dot"></span> Demo mode <span class="status-separator">·</span> No messages sent</div>
+      </header>
+
+      <div class="content">
+        <section class="view-panel active" id="view-home" data-view-panel="home">
+          <div class="home-workspace-header">
+            <div><div class="eyebrow">KIRANA WORKSPACE</div><h1>Business assistant</h1></div>
+            <span class="home-model"><span class="status-dot"></span> AI-powered assistant</span>
+          </div>
+          <div class="home-workspace-grid">
+            <section class="home-chat-panel" aria-label="Business conversation">
+              <div class="home-chat-header"><div><h2>Conversation</h2><p>Manage your khata through natural conversation.</p></div><button type="button" id="newChatBtn">＋ New chat</button></div>
+              <div class="home-chat-scroll" id="homeChatScroll">
+                <div id="homeChatEmpty" class="home-chat-empty">
+                  <span class="home-chat-empty-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3v18M7.5 7v10M16.5 6v12M3.5 10v4M20.5 9v6"/></svg></span>
+                  <h2>What can I help you with?</h2><p>Check a customer’s balance, record an udhaari sale or prepare a payment reminder by voice.</p>
+                  <div class="suggestion-block">
+            <div class="suggestion-label">SUGGESTED COMMANDS</div>
+            <div class="suggestions" id="suggestions">
+              <button type="button" class="suggestion" data-command="Rahul ka total udhaar batao"><span>Rahul ka total udhaar batao</span><span class="suggestion-arrow" aria-hidden="true">→</span></button>
+              <button type="button" class="suggestion" data-command="Rahul ko 2 kilo chawal aur 1 litre tel udhaar de do"><span>Rahul ko 2 kilo chawal aur 1 litre tel udhaar de do</span><span class="suggestion-arrow" aria-hidden="true">→</span></button>
+              <button type="button" class="suggestion" data-command="Tel 2 litre kar do aur 1 kilo chini add karo"><span>Tel 2 litre kar do aur 1 kilo chini add karo</span><span class="suggestion-arrow" aria-hidden="true">→</span></button>
+              <button type="button" class="suggestion" data-command="Rahul ko payment reminder email bhejo"><span>Rahul ko payment reminder email bhejo</span><span class="suggestion-arrow" aria-hidden="true">→</span></button>
+            </div>
+          </div>
+                </div>
+                <div id="chatHistory" class="chat-history" aria-live="polite" hidden></div>
+                <section class="agent-output" id="agentOutput" aria-live="polite">
+                  <div class="agent-answer" id="agentAnswer" hidden></div>
+                  <div id="draftArea"></div>
+                </section>
+              </div>
+            </section>
+            <aside class="home-context-panel" aria-label="Voice and business context">
+              <section class="home-voice-panel" aria-label="Voice assistant">
+                <div class="home-meta" id="homeMeta">Saturday, Nov 28 · 2 follow-ups pending · 2 scheduled</div>
+          <div class="page-intro home-intro">
+            <div>
+              <h1 id="homeGreeting"><span id="homeGreetingMotion" class="home-greeting-motion"><span id="homeGreetingPrefix">Good morning, </span><span id="homeGreetingName" class="home-name">Ritesh</span><span id="homeGreetingEnd">.</span></span></h1>
+              <p id="homeSubheading">Your business, one voice away.</p>
+            </div>
+          </div>
+                <div class="assistant-surface"><div class="assistant-main">
+              <button class="mic-button" id="micBtn" type="button" aria-label="Start voice command">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></svg>
+              </button>
+              <div class="voice-copy">
+                <div class="voice-title" id="voiceTitle">Click to speak</div>
+                <div class="voice-status" id="voiceStatus" aria-live="polite">Hindi, English or Hinglish · auto-send after a pause</div>
+              </div>
+            </div></div>
+              </section>
+              <button type="button" id="compactContextToggle" class="compact-context-toggle" aria-expanded="false" aria-controls="homeContextDetails"><span class="compact-context-copy"><strong id="compactContextCustomer">Business context</strong><span id="compactContextStatus">Ready</span></span><span class="compact-context-chevron" aria-hidden="true">⌄</span></button>
+              <div id="homeContextDetails" class="home-context-details">
+              <section class="home-context-block">
+                <div class="eyebrow">BUSINESS CONTEXT</div>
+                <div id="homeBusinessContext" class="home-business-context"><p>Ask about a customer to see their live ledger here.</p></div>
+              </section>
+              <section class="home-context-block home-execution">
+                <div class="home-execution-heading"><h2>Agent execution</h2><span class="agent-status" id="agentStatus">Ready</span></div>
+                <div class="trace" id="agentTrace"><span class="waiting">Waiting for your request</span></div>
+              </section>
+              </div>
+            </aside>
+          </div>
+          <section class="home-composer" aria-label="Send a business request">
+            <div class="command-entry-wrap">
+              <div class="command-entry">
+                <label class="sr-only" for="commandInput">Type or dictate a voice command</label>
+                <input id="commandInput" maxlength="12000" placeholder="Speak or type a business request…" autocomplete="off" aria-describedby="wisprHint">
+                <button id="runBtn" class="run-button" type="button" aria-label="Run command" title="Run command"><span aria-hidden="true">↑</span></button>
+              </div>
+              <div class="wispr-hint" id="wisprHint">
+                <span class="wispr-hint-mark" aria-hidden="true">W</span>
+                <span><strong>Using Wispr Flow?</strong> Click the field, dictate, then press <kbd>Enter</kbd>.</span>
+                <span class="wispr-hint-tail">Voice or type</span>
+              </div>
+            </div>
+          </section>
+
+          <div class="inline-overview" aria-label="Workspace summary">
+            <div class="overview-item"><span class="overview-label">Open balance</span><strong id="totalOutstanding">$0</strong></div>
+            <div class="overview-divider"></div>
+            <div class="overview-item"><span class="overview-label">Need follow-up</span><strong id="followupCount">0</strong></div>
+            <div class="overview-divider"></div>
+            <div class="overview-item"><span class="overview-label">Scheduled reminders</span><strong id="scheduledMetric">0</strong></div>
+          </div>
+
+          <div class="section-grid">
+            <section class="data-section">
+              <div class="section-heading">
+                <div><h2>Customers to follow up</h2><p>Contacts with an open balance or next step</p></div>
+                <button class="text-link" type="button" data-view="customers">View all <span aria-hidden="true">→</span></button>
+              </div>
+              <div class="invoice-list" id="followupList"><div class="empty">Loading customers…</div></div>
+            </section>
+            <section class="data-section">
+              <div class="section-heading">
+                <div><h2>Recent activity</h2><p>Voice commands, reminder updates and customer changes</p></div>
+                <button class="text-link" type="button" data-view="activity">View all <span aria-hidden="true">→</span></button>
+              </div>
+              <div class="activity-list" id="activityList"><div class="empty">Loading activity…</div></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view-panel" id="view-customers" data-view-panel="customers">
+          <div class="page-heading-row">
+            <div class="page-intro">
+              <div class="eyebrow">YOUR CONTACTS</div>
+              <h1>Customers</h1>
+              <p>Directory of contacts and open invoice context used by the voice assistant.</p>
+            </div>
+            <button class="primary-action" id="addCustomerBtn" type="button">＋ Add customer</button>
+          </div>
+          <div class="list-controls">
+            <div class="search-control"><span aria-hidden="true">⌕</span><input id="customerSearch" type="search" placeholder="Search by name, company, or invoice…" aria-label="Search customers"></div>
+            <div class="filter-tabs" id="customerFilters" role="group" aria-label="Filter customers by status">
+              <button type="button" data-filter="all" class="selected">All</button>
+              <button type="button" data-filter="active">Active</button>
+              <button type="button" data-filter="needs_followup">Needs follow-up</button>
+              <button type="button" data-filter="inactive">Inactive</button>
+            </div>
+          </div>
+          <section class="table-section">
+            <div class="section-heading"><div><h2>Customer list</h2><p>Contact details, preferred channel and outstanding balance</p></div><span class="record-count" id="customerCount">0 customers</span></div>
+            <div class="table-wrap">
+              <table class="crm-table">
+                <thead><tr><th>Customer</th><th>Contact</th><th>Channel</th><th>Status</th><th class="align-right">Open balance</th><th class="align-right">Last contact</th><th></th></tr></thead>
+                <tbody id="customerRows"><tr><td colspan="7" class="empty-cell">Loading customers…</td></tr></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section class="view-panel" id="view-reminders" data-view-panel="reminders">
+          <div class="page-heading-row">
+            <div class="page-intro">
+              <div class="eyebrow">FOLLOW-UP QUEUE</div>
+              <h1>Reminders</h1>
+              <p>Scheduled, drafted, and delivered customer follow-ups.</p>
+            </div>
+            <button class="primary-action" id="newReminderBtn" type="button">＋ New reminder</button>
+          </div>
+          <div class="list-controls">
+            <div class="search-control"><span aria-hidden="true">⌕</span><input id="reminderSearch" type="search" placeholder="Search customer, subject, or message…" aria-label="Search reminders"></div>
+            <div class="filter-tabs" id="reminderFilters" role="group" aria-label="Filter reminders by status">
+              <button type="button" data-filter="all" class="selected">All</button>
+              <button type="button" data-filter="scheduled">Scheduled</button>
+              <button type="button" data-filter="draft">Draft</button>
+              <button type="button" data-filter="sent">Sent</button>
+              <button type="button" data-filter="cancelled">Cancelled</button>
+            </div>
+          </div>
+          <section class="table-section">
+            <div class="section-heading"><div><h2>Reminder queue</h2><p>Expand a reminder to review its message and original voice command</p></div><span class="record-count" id="reminderCount">0 records</span></div>
+            <div class="reminder-list" id="reminderRows"><div class="empty">Loading reminders…</div></div>
+          </section>
+          <p class="demo-disclaimer">Demo mode: “Mark sent” records a sample status only. No email or SMS is delivered.</p>
+        </section>
+
+        <section class="view-panel" id="view-activity" data-view-panel="activity">
+          <div class="page-intro">
+            <div class="eyebrow">WORK HISTORY</div>
+            <h1>Activity</h1>
+            <p>Chronological record of voice commands, scheduled reminders, and directory changes.</p>
+          </div>
+          <div class="list-controls">
+            <div class="search-control"><span aria-hidden="true">⌕</span><input id="activitySearch" type="search" placeholder="Filter activity log…" aria-label="Search activity"></div>
+            <div class="filter-tabs" id="activityFilters" role="group" aria-label="Filter activity by category">
+              <button type="button" data-filter="all" class="selected">All</button>
+              <button type="button" data-filter="voice">Voice runs</button>
+              <button type="button" data-filter="reminder">Reminders</button>
+              <button type="button" data-filter="customer">Customers</button>
+            </div>
+          </div>
+          <section class="activity-panel" id="activityFullList"><div class="empty">Loading activity…</div></section>
+        </section>
+
+        <section class="view-panel" id="view-settings" data-view-panel="settings">
+          <div class="page-intro">
+            <div class="eyebrow">PREFERENCES & INFORMATION</div>
+            <h1>Settings</h1>
+            <p>Configure sender identity, voice assistant defaults, and delivery preferences.</p>
+          </div>
+          <form id="settingsForm" class="settings-form">
+            <section class="settings-section">
+              <div><h2>Workspace profile</h2><p>Used when signing reminder emails and SMS messages.</p></div>
+              <div class="form-grid">
+                <label>Workspace name<input id="setWorkspace" name="workspaceName" required></label>
+                <label>Sender name<input id="setSender" name="senderName" required></label>
+                <label class="field-half">Reply-to email<input id="setSenderEmail" name="senderEmail" type="email" required></label>
+              </div>
+            </section>
+            <section class="settings-section">
+              <div><h2>Voice assistant defaults</h2><p>How WhisperFlow drafts messages when channel or tone isn’t specified in speech.</p></div>
+              <div class="form-grid">
+                <div class="form-field">
+                  <span class="field-label">Default channel</span>
+                  <div class="segmented-control" id="defaultChannelControl">
+                    <button type="button" data-value="whatsapp">WhatsApp</button><button type="button" data-value="email">Email</button><button type="button" data-value="sms">SMS</button>
+                  </div>
+                </div>
+                <div class="form-field">
+                  <span class="field-label">Message tone</span>
+                  <div class="segmented-control" id="toneControl">
+                    <button type="button" data-value="concise">Concise</button><button type="button" data-value="warm">Warm</button><button type="button" data-value="formal">Formal</button>
+                  </div>
+                </div>
+                <label class="field-half">Preferred language (native microphone detects automatically)
+                  <select id="setLanguage"><option value="hi-IN">Hindi (India)</option><option value="en-IN">English (India)</option><option value="en-US">English (United States)</option><option value="en-GB">English (United Kingdom)</option></select>
+                </label>
+              </div>
+            </section>
+            <section class="settings-section">
+              <div><h2>Delivery preferences</h2><p>Default timing and review safeguards for outbound reminders.</p></div>
+              <div class="form-grid">
+                <label>Default send time<input id="setSendTime" type="time"></label>
+                <label>Timezone
+                  <select id="setTimezone">
+                    <option value="Asia/Kolkata">India Standard Time (IST)</option>
+                    <option value="America/Los_Angeles">Pacific Time (PT)</option>
+                    <option value="America/Denver">Mountain Time (MT)</option>
+                    <option value="America/Chicago">Central Time (CT)</option>
+                    <option value="America/New_York">Eastern Time (ET)</option>
+                    <option value="Europe/London">London (GMT/BST)</option>
+                    <option value="Asia/Kolkata">India Standard Time (IST)</option>
+                  </select>
+                </label>
+              </div>
+              <div class="preference-checks">
+                <label class="check-row"><input id="setRequireApproval" type="checkbox"><span><strong>Require approval before scheduling</strong><small>Always show a message preview with edit, approve, and cancel controls.</small></span></label>
+                <label class="check-row"><input id="setSkipWeekends" type="checkbox"><span><strong>Avoid weekend deliveries</strong><small>Automatically shift unscheduled weekend reminders to Monday morning.</small></span></label>
+              </div>
+              <p class="demo-disclaimer">Demo mode: these preferences shape reminder drafts and saved schedules. Email and SMS delivery are not connected.</p>
+            </section>
+            <div class="settings-savebar"><span id="settingsNotice" role="status"></span><button class="primary-action" id="saveSettingsBtn" type="submit">Save changes</button></div>
+          </form>
+        </section>
+
+        <footer class="app-footer">WhisperFlow <span>·</span> Voice-first customer follow-up <span>·</span> Demo mode</footer>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-layer" id="customerModal" aria-hidden="true">
+    <button class="modal-backdrop" type="button" data-close-modal="customerModal" aria-label="Close customer dialog"></button>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="customerModalTitle">
+      <div class="modal-header"><h2 id="customerModalTitle">Add customer</h2><button type="button" class="icon-button" data-close-modal="customerModal" aria-label="Close">×</button></div>
+      <form id="customerForm" class="modal-form">
+        <input id="customerId" type="hidden">
+        <div class="form-grid">
+          <label>Customer type<select id="customerType"><option value="individual">Individual</option><option value="company">Company</option></select></label>
+          <label>Full name<input id="customerName" required placeholder="Rahul Sharma"></label>
+          <label>Company (optional)<input id="customerCompany" placeholder="Company or shop name"></label>
+          <label>Email<input id="customerEmail" type="email" required placeholder="rahul@example.com"></label>
+          <label>Phone<input id="customerPhone" type="tel" required placeholder="+91 98765 43210"></label>
+          <label>Preferred channel<select id="customerChannel"><option value="whatsapp" selected>WhatsApp</option><option value="email">Email</option><option value="sms">SMS</option></select></label>
+          <label>Status<select id="customerStatus"><option value="active">Active</option><option value="inactive">Inactive</option></select></label>
+          <label class="field-full">Notes and preferences<textarea id="customerNotes" rows="3" placeholder="e.g. Asked to follow up after the 10th of next month…"></textarea></label>
+        </div>
+        <div class="modal-actions"><button type="button" class="secondary-button" data-close-modal="customerModal">Cancel</button><button type="submit" class="primary-action" id="saveCustomerBtn">Save customer</button></div>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-layer" id="customerDetailModal" aria-hidden="true">
+    <button class="modal-backdrop" type="button" data-close-modal="customerDetailModal" aria-label="Close customer details"></button>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="customerDetailTitle">
+      <div class="modal-header"><h2 id="customerDetailTitle">Customer details</h2><button type="button" class="icon-button" data-close-modal="customerDetailModal" aria-label="Close">×</button></div>
+      <div id="customerDetailBody" class="modal-form"></div>
+    </section>
+  </div>
+  <div class="modal-layer" id="invoiceModal" aria-hidden="true">
+    <button class="modal-backdrop" type="button" data-close-modal="invoiceModal" aria-label="Close invoice dialog"></button>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="invoiceModalTitle">
+      <div class="modal-header"><h2 id="invoiceModalTitle">Add invoice</h2><button type="button" class="icon-button" data-close-modal="invoiceModal" aria-label="Close">×</button></div>
+      <form id="invoiceForm" class="modal-form">
+        <input id="invoiceCustomerId" type="hidden">
+        <div class="form-grid">
+          <label>Invoice ID<input id="invoiceNumber" required placeholder="INV-001"></label>
+          <label>Invoice date<input id="invoiceDate" type="date" required></label>
+          <label>Due date<input id="invoiceDueDate" type="date" required></label>
+          <label class="field-full">Items <small>One item per line: item name | quantity | unit price (₹)</small><textarea id="invoiceItems" rows="4" required placeholder="Office chair | 2 | 500&#10;Office table | 1 | 250"></textarea></label>
+          <label>Promised amount (optional)<input id="invoicePromiseAmount" type="number" min="0.01" step="0.01" placeholder="750"></label>
+          <label>Promised date<input id="invoicePromiseDate" type="date"></label>
+          <label class="field-full">Promise note<textarea id="invoicePromiseNote" rows="2" placeholder="Customer said they will pay after salary day…"></textarea></label>
+          <label class="field-full">Invoice notes<textarea id="invoiceNotes" rows="2" placeholder="Optional invoice context"></textarea></label>
+        </div>
+        <div class="modal-actions"><button type="button" class="secondary-button" data-close-modal="invoiceModal">Cancel</button><button type="submit" class="primary-action" id="saveInvoiceBtn">Save invoice</button></div>
+      </form>
+    </section>
+  </div>
+  <div class="modal-layer" id="paymentModal" aria-hidden="true">
+    <button class="modal-backdrop" type="button" data-close-modal="paymentModal" aria-label="Close payment dialog"></button>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="paymentModalTitle">
+      <div class="modal-header"><h2 id="paymentModalTitle">Record payment</h2><button type="button" class="icon-button" data-close-modal="paymentModal" aria-label="Close">×</button></div>
+      <form id="paymentForm" class="modal-form">
+        <input id="paymentInvoiceId" type="hidden">
+        <div class="form-grid">
+          <label>Amount received (₹)<input id="paymentAmount" type="number" min="0.01" step="0.01" required></label>
+          <label>Payment date<input id="paymentDate" type="date" required></label>
+          <label>Method<select id="paymentMethod"><option value="cash">Cash</option><option value="upi">UPI</option><option value="bank_transfer">Bank transfer</option><option value="card">Card</option><option value="cheque">Cheque</option><option value="other">Other</option></select></label>
+          <label>Transaction reference<input id="paymentReference" placeholder="Optional UPI / bank reference"></label>
+          <label class="field-full">Notes<textarea id="paymentNotes" rows="2" placeholder="Optional payment details"></textarea></label>
+        </div>
+        <div class="modal-actions"><button type="button" class="secondary-button" data-close-modal="paymentModal">Cancel</button><button type="submit" class="primary-action" id="savePaymentBtn">Record payment</button></div>
+      </form>
+    </section>
+  </div>
+  <div class="modal-layer" id="promiseModal" aria-hidden="true">
+    <button class="modal-backdrop" type="button" data-close-modal="promiseModal" aria-label="Close promise dialog"></button>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="promiseModalTitle">
+      <div class="modal-header"><h2 id="promiseModalTitle">Add payment promise</h2><button type="button" class="icon-button" data-close-modal="promiseModal" aria-label="Close">×</button></div>
+      <form id="promiseForm" class="modal-form">
+        <input id="promiseInvoiceId" type="hidden">
+        <div class="form-grid">
+          <label>Promised amount (₹)<input id="promiseAmount" type="number" min="0.01" step="0.01" required></label>
+          <label>Promised date<input id="promiseDate" type="date" required></label>
+          <label class="field-full">Promise note<textarea id="promiseNote" rows="3" placeholder="Customer said they will clear the balance by this date…"></textarea></label>
+        </div>
+        <div class="modal-actions"><button type="button" class="secondary-button" data-close-modal="promiseModal">Cancel</button><button type="submit" class="primary-action" id="savePromiseBtn">Save promise</button></div>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-layer" id="reminderModal" aria-hidden="true">
+    <button class="modal-backdrop" type="button" data-close-modal="reminderModal" aria-label="Close reminder dialog"></button>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="reminderModalTitle">
+      <div class="modal-header"><h2 id="reminderModalTitle">New reminder</h2><button type="button" class="icon-button" data-close-modal="reminderModal" aria-label="Close">×</button></div>
+      <form id="reminderForm" class="modal-form">
+        <input id="reminderId" type="hidden">
+        <div class="form-grid">
+          <label class="field-full">Customer<select id="reminderCustomer"><option value="">Custom recipient…</option></select></label>
+          <label>Recipient name<input id="reminderCustomerName" required></label>
+          <label id="recipientLabel">Email address<input id="reminderContact" required></label>
+          <label>Channel<select id="reminderChannel"><option value="whatsapp">WhatsApp</option><option value="email">Email</option><option value="sms">SMS</option></select></label>
+          <label>Schedule<input id="reminderSchedule" type="datetime-local" required></label>
+          <label class="field-full">Subject<input id="reminderSubject" placeholder="Reminder: Upcoming invoice"></label>
+          <label class="field-full">Message<textarea id="reminderMessage" rows="5" required placeholder="Write your reminder message…"></textarea></label>
+          <label class="field-full">Status<select id="reminderStatus"><option value="draft">Draft</option><option value="scheduled">Scheduled</option><option value="approved">Approved</option><option value="handoff_opened">WhatsApp opened</option><option value="sent">Sent (owner confirmed)</option><option value="cancelled">Cancelled</option></select></label>
+        </div>
+        <div class="modal-actions"><button type="button" class="secondary-button" data-close-modal="reminderModal">Cancel</button><button type="submit" class="primary-action" id="saveReminderBtn">Schedule reminder</button></div>
+      </form>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  </div>
+</body>
+</html>
